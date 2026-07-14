@@ -1,0 +1,44 @@
+Option A: One-Command Launch (Recommended)
+source /opt/ros/jazzy/setup.bash
+cd /home/sudeee/ccr_ws
+source install/setup.bash
+source .venv/bin/activate
+# Option 1: Source local .env file (if configured)
+# source .env
+# Option 2: Set GROQ_API_KEY environment variable manually
+export GROQ_API_KEY="your_groq_api_key_here"
+ros2 launch ccr_intelligence voice_assistant.launch.py device:=5
+
+Option B: Multi-Terminal Mode (Debugging)
+
+Terminal 1: Brain Node
+source /opt/ros/jazzy/setup.bash
+cd /home/sudeee/ccr_ws
+source install/setup.bash
+source .venv/bin/activate
+# Option 1: Source local .env file (if configured)
+# source .env
+# Option 2: Set GROQ_API_KEY environment variable manually
+export GROQ_API_KEY="your_groq_api_key_here"
+ros2 run ccr_intelligence brain_node
+
+Terminal 2: Speech Node
+source /opt/ros/jazzy/setup.bash
+cd /home/sudeee/ccr_ws
+source install/setup.bash
+source .venv/bin/activate
+ros2 run ccr_intelligence speech_node --ros-args -p device:=5
+
+Terminal 3: Voice Command Node
+source /opt/ros/jazzy/setup.bash
+cd /home/sudeee/ccr_ws
+source install/setup.bash
+source .venv/bin/activate
+ros2 run ccr_intelligence voice_command_node --ros-args -p device:=5 -p samplerate:=16000 -p wake_word:=buddy
+
+Terminal 4: Chat Node (Optional Keyboard Input)
+source /opt/ros/jazzy/setup.bash
+cd /home/sudeee/ccr_ws
+source install/setup.bash
+source .venv/bin/activate
+ros2 run ccr_intelligence chat_node

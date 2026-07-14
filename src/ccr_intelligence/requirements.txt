@@ -1,0 +1,6 @@
+groq
+vosk
+edge-tts
+sounddevice
+pygame
+# If you are on Linux, also: sudo apt-get install python3-pyaudio portaudio19-dev

@@ -1,0 +1,39 @@
+# ROS 2 build artifacts
+build/
+install/
+log/
+
+# Virtual environments
+.venv/
+voice/
+venv/
+ENV/
+
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VS Code database files and workspace settings
+.vscode/browse.vc.db
+src/.vscode/browse.vc.db
+*.vc.db
+.vscode/ipch/
+.vscode/argv.json
+.vscode/
+src/.vscode/
+
+# Vosk model files (large binary files - download separately)
+models/
+**/models/vosk-model*/
+
+# Large zip archives
+*.zip
+
+# Environment files (may contain secrets)
+.env
+.env.*
+
+# OS generated files
+.DS_Store
